@@ -41,6 +41,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 /* Multilingual toggle (default: italiano) */
@@ -138,6 +139,10 @@ html[data-site-lang="en"] [data-lang="it"] {
   justify-content: center;
   align-items: center;
   position: relative;
+}
+
+.main-nav {
+  padding: 0 4.5rem;
 }
 
 .main-nav ul {
@@ -434,7 +439,7 @@ main {
 /* Gallery Grid */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 1.8rem;
   margin-bottom: 3.5rem;
 }
@@ -719,7 +724,7 @@ main {
 
 .brochures-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 2rem;
   margin-top: 2.5rem;
 }
@@ -801,7 +806,7 @@ main {
 /* Blog Page */
 .blog-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 2.5rem;
   margin-bottom: 4rem;
 }
@@ -976,6 +981,7 @@ main {
   font-size: 1.25rem;
   color: var(--text-primary);
   text-decoration: none;
+  overflow-wrap: anywhere;
   transition: var(--transition);
 }
 
@@ -1076,6 +1082,7 @@ main {
   object-fit: contain;
   border-radius: 3px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+  touch-action: pinch-zoom pan-x pan-y;
 }
 
 .lightbox-dialog img.is-zoomable {
@@ -1260,25 +1267,62 @@ main {
   }
 }
 
+@media (hover: none) {
+  .gallery-item:hover .gallery-overlay {
+    opacity: 0;
+  }
+
+  .gallery-item:hover {
+    transform: none;
+  }
+}
+
 @media (max-width: 768px) {
+  .header-container {
+    padding: 1.25rem 1rem 0.65rem;
+  }
+
+  .brand-title {
+    font-size: clamp(1.15rem, 5.2vw, 1.45rem);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    padding-right: 0;
+  }
+
+  .nav-wrapper {
+    justify-content: space-between;
+    min-height: 40px;
+  }
+
   .lang-toggle {
-    left: 0.75rem;
-    right: auto;
+    position: static;
+    transform: none;
+    order: 1;
+  }
+
+  .lang-btn {
+    padding: 0.45rem 0.35rem;
+    font-size: 0.82rem;
   }
 
   .mobile-toggle {
     display: block;
+    position: static;
+    transform: none;
+    padding: 0.25rem 0.4rem;
+    order: 2;
+    margin-left: auto;
   }
 
   .main-nav {
     display: none;
     position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
+    top: calc(100% + 0.65rem);
+    left: -1rem;
+    right: -1rem;
+    padding: 1.25rem 1rem;
     background-color: var(--bg-secondary);
     border-bottom: 1px solid var(--border-color);
-    padding: 1.5rem 1rem;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
   }
 
@@ -1288,37 +1332,215 @@ main {
 
   .main-nav ul {
     flex-direction: column;
-    gap: 1.2rem;
+    gap: 1rem;
   }
 
   .main-nav a {
     font-size: 1rem;
     display: inline-block;
+    padding: 0.35rem 0.5rem;
   }
 
-  .brand-title {
-    font-size: 1.4rem;
-    padding-right: 2.5rem;
+  main {
+    padding: 1.5rem 1rem 3rem;
   }
 
   .page-title {
-    font-size: 1.9rem;
+    font-size: 1.85rem;
+    line-height: 1.25;
+  }
+
+  .page-subtitle {
+    font-size: 1.08rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .section-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    font-size: 1.45rem;
+    margin: 2.2rem 0 1.2rem;
+  }
+
+  .hero-slideshow {
+    height: auto;
+    min-height: 0;
+    margin-bottom: 2rem;
+  }
+
+  .slides-container {
+    display: grid;
+  }
+
+  .slide {
+    position: relative;
+    grid-area: 1 / 1;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: auto;
+  }
+
+  .slide img {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    background-color: #0b0b0b;
+  }
+
+  .slide-caption {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem 2.2rem;
+    background: #0d0d0d;
+  }
+
+  .slide-caption h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.1rem;
+  }
+
+  .slide-caption p {
+    font-size: 0.8rem;
+  }
+
+  .slide-zoom-hint {
+    font-size: 0.68rem;
+    padding: 0.25rem 0.55rem;
+    white-space: nowrap;
+  }
+
+  .slide-arrow {
+    top: 130px;
+    width: 36px;
+    height: 36px;
+    font-size: 1.15rem;
+  }
+
+  .slide-arrow.prev {
+    left: 0.5rem;
+  }
+
+  .slide-arrow.next {
+    right: 0.5rem;
+  }
+
+  .slide-indicators {
+    bottom: 0.75rem;
+  }
+
+  .intro-text-card {
+    padding: 1.5rem 1.25rem;
+    margin-bottom: 2.2rem;
+  }
+
+  .intro-text-card p {
+    font-size: 1.08rem;
+    line-height: 1.7;
+  }
+
+  .gallery-grid {
+    gap: 1.2rem;
+    margin-bottom: 2.2rem;
+  }
+
+  .horizontal-card {
+    flex: 0 0 220px;
+  }
+
+  .about-grid,
+  .courses-intro-grid,
+  .contact-layout,
+  .contact-card-centered {
+    gap: 1.8rem;
+  }
+
+  .bio-section {
+    padding: 1.4rem 1.2rem;
+  }
+
+  .bio-section p {
+    font-size: 1.05rem;
+    line-height: 1.72;
   }
 
   .essay-container {
-    padding: 2rem 1.5rem;
+    padding: 1.6rem 1.2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .essay-title {
+    font-size: 1.55rem;
+  }
+
+  .essay-body p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    text-align: left;
+  }
+
+  .blog-list {
+    gap: 1.6rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .blog-post-content {
+    padding: 1.35rem;
+  }
+
+  .contact-info-card {
+    padding: 1.6rem 1.25rem;
+  }
+
+  .contact-item-text p,
+  .contact-item-text a {
+    font-size: 1.1rem;
+  }
+
+  .lightbox-modal {
+    padding: 0.5rem 0 4.5rem;
+  }
+
+  .lightbox-dialog {
+    max-width: 100vw;
+    width: 100%;
+  }
+
+  .lightbox-dialog img {
+    max-width: 100vw;
+    max-height: 78vh;
+    border-radius: 0;
+  }
+
+  .lightbox-caption-bar {
+    padding: 0 1rem;
+    margin-top: 0.65rem;
+  }
+
+  .lightbox-nav {
+    top: auto;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    transform: none;
+    width: 44px;
+    height: 44px;
+    font-size: 1.4rem;
+    background: rgba(24, 24, 24, 0.85);
   }
 
   .lightbox-nav.prev {
-    left: 0.5rem;
+    left: 1.5rem;
   }
-  
+
   .lightbox-nav.next {
-    right: 0.5rem;
+    right: 1.5rem;
   }
-  
+
   .lightbox-close {
-    top: 0.75rem;
+    top: max(0.75rem, env(safe-area-inset-top));
     right: 0.75rem;
     width: 40px;
     height: 40px;

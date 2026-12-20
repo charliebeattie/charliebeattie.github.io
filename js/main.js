@@ -219,13 +219,20 @@ function initLightbox() {
 
   let currentGallery = [];
   let currentIndex = 0;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
   function resetZoom() {
     lightbox.classList.remove('zoomed');
     imgEl.classList.remove('is-zoomed', 'is-zoomable');
+    imgEl.style.width = '';
+    imgEl.style.height = '';
   }
 
   function updateZoomCapability() {
+    if (!finePointer.matches) {
+      imgEl.classList.remove('is-zoomable');
+      return;
+    }
     if (imgEl.classList.contains('is-zoomed')) return;
     if (!imgEl.naturalWidth || !imgEl.clientWidth) return;
     const canZoom =
@@ -241,10 +248,20 @@ function initLightbox() {
 
   imgEl.addEventListener('click', (e) => {
     e.stopPropagation();
+    // On touch devices, leave zoom to natural pinch-to-zoom
+    if (!finePointer.matches) return;
     if (!imgEl.classList.contains('is-zoomable') && !imgEl.classList.contains('is-zoomed')) {
       return;
     }
     const willZoom = !imgEl.classList.contains('is-zoomed');
+    if (willZoom) {
+      const targetW = Math.min(imgEl.naturalWidth, Math.round(imgEl.clientWidth * 2));
+      imgEl.style.width = `${targetW}px`;
+      imgEl.style.height = 'auto';
+    } else {
+      imgEl.style.width = '';
+      imgEl.style.height = '';
+    }
     imgEl.classList.toggle('is-zoomed', willZoom);
     lightbox.classList.toggle('zoomed', willZoom);
     if (!willZoom) {
@@ -327,18 +344,30 @@ function initLightbox() {
     if (e.key === 'ArrowLeft') prevItem();
   });
 
-  // Touch swipe support (disabled while zoomed so user can pan)
+  // Touch swipe support (disabled during pinch-zoom / while zoomed)
   let touchStartX = 0;
   let touchEndX = 0;
+  let wasMultiTouch = false;
   lightbox.addEventListener('touchstart', (e) => {
+    if (e.touches.length > 1) {
+      wasMultiTouch = true;
+      return;
+    }
+    wasMultiTouch = false;
     touchStartX = e.changedTouches[0].screenX;
   }, { passive: true });
 
+  lightbox.addEventListener('touchmove', (e) => {
+    if (e.touches.length > 1) wasMultiTouch = true;
+  }, { passive: true });
+
   lightbox.addEventListener('touchend', (e) => {
+    if (wasMultiTouch || e.touches.length > 0) return;
     if (lightbox.classList.contains('zoomed')) return;
+    if (window.visualViewport && window.visualViewport.scale > 1.05) return;
     touchEndX = e.changedTouches[0].screenX;
-    if (touchEndX < touchStartX - 50) nextItem();
-    if (touchEndX > touchStartX + 50) prevItem();
+    if (touchEndX < touchStartX - 60) nextItem();
+    if (touchEndX > touchStartX + 60) prevItem();
   }, { passive: true });
 
   // Attach click listener to gallery items (deduplicated by full image URL)

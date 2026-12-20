@@ -900,7 +900,7 @@ main {
   gap: 3.5rem;
   max-width: var(--max-width);
   margin: 1.5rem auto 4rem;
-  align-items: center;
+  align-items: start;
 }
 
 .contact-photo-column {

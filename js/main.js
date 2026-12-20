@@ -148,10 +148,10 @@ function initLightbox() {
     lightbox = document.createElement('div');
     lightbox.className = 'lightbox-modal';
     lightbox.innerHTML = `
+      <button class="lightbox-close" aria-label="Close">&times;</button>
+      <button class="lightbox-nav prev" aria-label="Previous">&#10094;</button>
+      <button class="lightbox-nav next" aria-label="Next">&#10095;</button>
       <div class="lightbox-dialog">
-        <button class="lightbox-close" aria-label="Close">&times;</button>
-        <button class="lightbox-nav prev" aria-label="Previous">&#10094;</button>
-        <button class="lightbox-nav next" aria-label="Next">&#10095;</button>
         <img src="" alt="" id="lightbox-img">
         <div class="lightbox-caption-bar">
           <div id="lightbox-caption"></div>
@@ -172,13 +172,50 @@ function initLightbox() {
   let currentGallery = [];
   let currentIndex = 0;
 
+  function resetZoom() {
+    lightbox.classList.remove('zoomed');
+    imgEl.classList.remove('is-zoomed', 'is-zoomable');
+  }
+
+  function updateZoomCapability() {
+    if (imgEl.classList.contains('is-zoomed')) return;
+    if (!imgEl.naturalWidth || !imgEl.clientWidth) return;
+    const canZoom =
+      imgEl.naturalWidth > imgEl.clientWidth + 20 ||
+      imgEl.naturalHeight > imgEl.clientHeight + 20;
+    imgEl.classList.toggle('is-zoomable', canZoom);
+  }
+
+  imgEl.addEventListener('load', updateZoomCapability);
+  window.addEventListener('resize', () => {
+    if (lightbox.classList.contains('active')) updateZoomCapability();
+  });
+
+  imgEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!imgEl.classList.contains('is-zoomable') && !imgEl.classList.contains('is-zoomed')) {
+      return;
+    }
+    const willZoom = !imgEl.classList.contains('is-zoomed');
+    imgEl.classList.toggle('is-zoomed', willZoom);
+    lightbox.classList.toggle('zoomed', willZoom);
+    if (!willZoom) {
+      updateZoomCapability();
+    }
+  });
+
   function updateLightbox() {
     if (!currentGallery.length) return;
+    resetZoom();
     const item = currentGallery[currentIndex];
     imgEl.src = item.full;
     imgEl.alt = item.caption || 'Silvana Pincolini Sculpture';
     captionEl.innerHTML = item.caption ? `<h3>${item.caption}</h3>${item.sub ? `<p>${item.sub}</p>` : ''}` : '';
     counterEl.textContent = `${currentIndex + 1} / ${currentGallery.length}`;
+    lightbox.classList.toggle('single-item', currentGallery.length <= 1);
+    if (imgEl.complete) {
+      updateZoomCapability();
+    }
   }
 
   function openLightbox(gallery, index) {
@@ -187,21 +224,25 @@ function initLightbox() {
     updateLightbox();
     lightbox.classList.add('active');
     document.body.style.overflow = 'hidden';
+    if (imgEl.complete) {
+      requestAnimationFrame(updateZoomCapability);
+    }
   }
 
   function closeLightbox() {
+    resetZoom();
     lightbox.classList.remove('active');
     document.body.style.overflow = '';
   }
 
   function nextItem() {
-    if (!currentGallery.length) return;
+    if (currentGallery.length <= 1) return;
     currentIndex = (currentIndex + 1) % currentGallery.length;
     updateLightbox();
   }
 
   function prevItem() {
-    if (!currentGallery.length) return;
+    if (currentGallery.length <= 1) return;
     currentIndex = (currentIndex - 1 + currentGallery.length) % currentGallery.length;
     updateLightbox();
   }
@@ -224,7 +265,7 @@ function initLightbox() {
     if (e.key === 'ArrowLeft') prevItem();
   });
 
-  // Touch swipe support
+  // Touch swipe support (disabled while zoomed so user can pan)
   let touchStartX = 0;
   let touchEndX = 0;
   lightbox.addEventListener('touchstart', (e) => {
@@ -232,22 +273,31 @@ function initLightbox() {
   }, { passive: true });
 
   lightbox.addEventListener('touchend', (e) => {
+    if (lightbox.classList.contains('zoomed')) return;
     touchEndX = e.changedTouches[0].screenX;
     if (touchEndX < touchStartX - 50) nextItem();
     if (touchEndX > touchStartX + 50) prevItem();
   }, { passive: true });
 
-  // Attach click listener to gallery items
+  // Attach click listener to gallery items (deduplicated by full image URL)
   document.querySelectorAll('[data-gallery]').forEach((container) => {
     const items = container.querySelectorAll('[data-full]');
-    const galleryData = Array.from(items).map((el) => ({
-      full: el.getAttribute('data-full'),
-      caption: el.getAttribute('data-caption') || el.querySelector('.gallery-title')?.textContent || el.querySelector('img')?.alt || '',
-      sub: el.getAttribute('data-sub') || el.querySelector('.gallery-sub')?.textContent || ''
-    }));
+    const galleryData = [];
+    const indexByFull = new Map();
 
-    items.forEach((item, idx) => {
-      item.addEventListener('click', (e) => {
+    items.forEach((el) => {
+      const full = el.getAttribute('data-full');
+      let idx = indexByFull.get(full);
+      if (idx === undefined) {
+        idx = galleryData.length;
+        indexByFull.set(full, idx);
+        galleryData.push({
+          full,
+          caption: el.getAttribute('data-caption') || el.querySelector('.gallery-title')?.textContent || el.querySelector('img')?.alt || '',
+          sub: el.getAttribute('data-sub') || el.querySelector('.gallery-sub')?.textContent || ''
+        });
+      }
+      el.addEventListener('click', (e) => {
         e.preventDefault();
         openLightbox(galleryData, idx);
       });

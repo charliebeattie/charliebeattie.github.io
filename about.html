@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-site-lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About | Silvana Pincolini Scultrice</title>
   <meta name="description" content="Biografia e percorso artistico di Silvana Pincolini, scultrice milanese formatasi a Brera negli anni 60/70, attiva tra Milano e la Maremma toscana.">
+  <script>(function(){try{var l=localStorage.getItem("site-lang");document.documentElement.dataset.siteLang=(l==="en"?"en":"it");}catch(e){document.documentElement.dataset.siteLang="it";}})();</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -22,32 +23,37 @@
             <li><a href="past-works.html">Past Works</a></li>
             <li><a href="about.html" class="active">About</a></li>
             <li><a href="texts.html">Texts</a></li>
-            <li><a href="courses.html">Corsi</a></li>
+            <li><a href="courses.html"><span data-lang="it">Corsi</span><span data-lang="en">Courses</span></a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
+              <div class="lang-toggle" role="group" aria-label="Lingua / Language">
+          <button type="button" class="lang-btn active" data-set-lang="it" aria-pressed="true">IT</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
   <main>
-    <h1 class="page-title">About Silvana Pincolini</h1>
-    <h2 class="page-subtitle">Percorso artistico, poetica della materia e ricerca tridimensionale</h2>
+    <h1 class="page-title"><span data-lang="it">About Silvana Pincolini</span><span data-lang="en">About Silvana Pincolini</span></h1>
+    <h2 class="page-subtitle"><span data-lang="it">Percorso artistico, poetica della materia e ricerca tridimensionale</span><span data-lang="en">Artistic journey, poetics of matter, and three-dimensional research</span></h2>
 
     <div class="about-grid">
       <!-- Portrait Column -->
       <div class="about-portrait-wrap">
-        <img src="media/about/silvana-pincolini-nel-suo-laboratorio.jpg" alt="Silvana Pincolini nel suo atelier" class="zoomable" data-full="media/about/silvana-pincolini-nel-suo-laboratorio.jpg" data-caption="Silvana Pincolini nel suo laboratorio">
-        <p class="about-portrait-caption">Silvana Pincolini nel laboratorio artistico</p>
+        <img src="media/about/silvana-pincolini-nel-suo-laboratorio.jpg" alt="Silvana Pincolini nel suo atelier" class="zoomable" data-full="media/about/silvana-pincolini-nel-suo-laboratorio.jpg" data-caption="Silvana Pincolini nel suo laboratorio" data-caption-en="Silvana Pincolini in her studio">
+        <p class="about-portrait-caption"><span data-lang="it">Silvana Pincolini nel laboratorio artistico</span><span data-lang="en">Silvana Pincolini in her studio</span></p>
       </div>
 
       <!-- Text Bio Column -->
       <div class="about-text-content">
         
         <!-- Italian Bio -->
-        <article class="bio-section">
+        <article class="bio-section" data-lang="it">
           <span class="bio-lang-badge">Italiano</span>
           <p>
             <strong>Silvana Pincolini</strong>, artista Milanese, si &egrave; formata a Brera negli anni 60/70. Negli anni successivi incontra Albe Steiner e Liisi Beckmann, grazie ai quali completa la sua formazione grafica e di scenografia.
@@ -64,7 +70,7 @@
         </article>
 
         <!-- English Bio -->
-        <article class="bio-section">
+        <article class="bio-section" data-lang="en">
           <span class="bio-lang-badge">English</span>
           <p>
             <strong>Silvana Pincolini</strong>, artist from Milan, studied at the prestigious Brera Academy of Fine Arts during the 1960s and 1970s. Following this formative period, she collaborated with prominent figures including Albe Steiner and Liisi Beckmann, completing her education in graphic design and set design.

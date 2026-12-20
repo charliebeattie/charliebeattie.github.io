@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-site-lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Corsi di Modellaggio | Silvana Pincolini Scultrice</title>
   <meta name="description" content="Corsi di modellaggio e scultura condotti da Silvana Pincolini. Laboratori pratici di scultura in argilla, gesso e materiali naturali tra Milano e la Toscana.">
+  <script>(function(){try{var l=localStorage.getItem("site-lang");document.documentElement.dataset.siteLang=(l==="en"?"en":"it");}catch(e){document.documentElement.dataset.siteLang="it";}})();</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -22,35 +23,49 @@
             <li><a href="past-works.html">Past Works</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="texts.html">Texts</a></li>
-            <li><a href="courses.html" class="active">Corsi</a></li>
+            <li><a href="courses.html" class="active"><span data-lang="it">Corsi</span><span data-lang="en">Courses</span></a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
+              <div class="lang-toggle" role="group" aria-label="Lingua / Language">
+          <button type="button" class="lang-btn active" data-set-lang="it" aria-pressed="true">IT</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
   <main>
-    <h1 class="page-title">Corsi di Modellaggio &amp; Scultura</h1>
-    <h2 class="page-subtitle">Laboratori artistici esperienziali condotti da Silvana Pincolini tra Milano e la Maremma (Toscana)</h2>
+    <h1 class="page-title"><span data-lang="it">Corsi di Modellaggio &amp; Scultura</span><span data-lang="en">Modeling &amp; Sculpture Courses</span></h1>
+    <h2 class="page-subtitle"><span data-lang="it">Laboratori artistici esperienziali condotti da Silvana Pincolini tra Milano e la Maremma (Toscana)</span><span data-lang="en">Hands-on artistic workshops led by Silvana Pincolini between Milan and Maremma (Tuscany)</span></h2>
 
     <!-- Courses Presentation Grid -->
     <div class="courses-intro-grid">
       <div class="courses-text">
-        <h3>Esperienza Formativa e Ricerca Plastica</h3>
-        <p>
+        <h3><span data-lang="it">Esperienza Formativa e Ricerca Plastica</span><span data-lang="en">Learning Experience &amp; Sculptural Research</span></h3>
+        <p data-lang="it">
           I corsi di modellaggio e scultura tenuti da <strong>Silvana Pincolini</strong> sono rivolti sia a principianti che a chi desidera approfondire la ricerca plastica tridimensionale. Attraverso l'approccio alla materia naturale &mdash; creta, argilla, gesso, cera e fibre vegetali &mdash; i partecipanti sperimentano la genesi delle forme organiche.
         </p>
-        <p>
+        <p data-lang="en">
+          The modeling and sculpture courses taught by <strong>Silvana Pincolini</strong> welcome both beginners and those wishing to deepen their three-dimensional sculptural research. Working with natural materials &mdash; clay, plaster, wax, and plant fibers &mdash; participants explore the genesis of organic forms.
+        </p>
+        <p data-lang="it">
           Il percorso unisce l'apprendimento delle tecniche tradizionali di modellazione con la libert&agrave; creativa dell'espressione contemporanea, guidati dall'esperienza pedagogica e artistica maturata dall'insegnamento e dalla pratica di bottega.
         </p>
-        <p>
+        <p data-lang="en">
+          The program combines traditional modeling techniques with the creative freedom of contemporary expression, guided by years of teaching and studio practice.
+        </p>
+        <p data-lang="it">
           I laboratori si svolgono periodicamente a <strong>Milano</strong> e nella suggestiva cornice della <strong>Maremma toscana</strong>, in sessioni individuali o in piccoli gruppi per garantire un accompagnamento personalizzato.
         </p>
+        <p data-lang="en">
+          Workshops are held periodically in <strong>Milan</strong> and in the scenic setting of <strong>Maremma, Tuscany</strong>, in individual or small-group sessions to ensure personalized guidance.
+        </p>
         <p style="margin-top: 1.5rem;">
-          <a href="contact.html" class="btn-submit" style="text-decoration:none;">Richiedi Informazioni</a>
+          <a href="contact.html" class="btn-submit" style="text-decoration:none;"><span data-lang="it">Richiedi Informazioni</span><span data-lang="en">Request Information</span></a>
         </p>
       </div>
 
@@ -63,8 +78,8 @@
 
     <!-- Atelier & Clay Modeling Gallery -->
     <h3 class="section-title">
-      <span>Dal Laboratorio</span>
-      <span class="section-tag">Momenti di Modellazione e Studio</span>
+      <span><span data-lang="it">Dal Laboratorio</span><span data-lang="en">From the Studio</span></span>
+      <span class="section-tag"><span data-lang="it">Momenti di Modellazione e Studio</span><span data-lang="en">Modeling &amp; Study Moments</span></span>
     </h3>
 
     <div class="gallery-grid" data-gallery="courses-clay-series">
@@ -72,7 +87,7 @@
       <div class="gallery-item" data-full="media/courses/modellazione-dell-argilla.jpg" data-caption="Modellazione dell'argilla" data-sub="Studio della forma e del volume">
         <div class="gallery-thumb-wrap">
           <img src="media/courses/modellazione-dell-argilla.jpg" alt="Modellazione argilla" loading="lazy">
-          <div class="gallery-overlay"><span>Ingrandisci</span></div>
+          <div class="gallery-overlay"><span data-lang="it">Ingrandisci</span><span data-lang="en">Enlarge</span></div>
         </div>
         <div class="gallery-meta">
           <div class="gallery-title">Forma plastica</div>
@@ -83,7 +98,7 @@
       <div class="gallery-item" data-full="media/courses/fase-di-lavorazione.jpg" data-caption="Fase di lavorazione" data-sub="Studio delle curvature organiche">
         <div class="gallery-thumb-wrap">
           <img src="media/courses/fase-di-lavorazione.jpg" alt="Fase di lavorazione" loading="lazy">
-          <div class="gallery-overlay"><span>Ingrandisci</span></div>
+          <div class="gallery-overlay"><span data-lang="it">Ingrandisci</span><span data-lang="en">Enlarge</span></div>
         </div>
         <div class="gallery-meta">
           <div class="gallery-title">Curvature organiche</div>
@@ -94,7 +109,7 @@
       <div class="gallery-item" data-full="media/courses/superfici-e-texture.jpg" data-caption="Superfici e texture" data-sub="Trattamento della superficie plastica">
         <div class="gallery-thumb-wrap">
           <img src="media/courses/superfici-e-texture.jpg" alt="Superfici e texture" loading="lazy">
-          <div class="gallery-overlay"><span>Ingrandisci</span></div>
+          <div class="gallery-overlay"><span data-lang="it">Ingrandisci</span><span data-lang="en">Enlarge</span></div>
         </div>
         <div class="gallery-meta">
           <div class="gallery-title">Superfici e texture</div>
@@ -105,7 +120,7 @@
       <div class="gallery-item" data-full="media/courses/dettaglio-costruttivo.jpg" data-caption="Dettaglio costruttivo" data-sub="Linguaggio tridimensionale">
         <div class="gallery-thumb-wrap">
           <img src="media/courses/dettaglio-costruttivo.jpg" alt="Dettaglio costruttivo" loading="lazy">
-          <div class="gallery-overlay"><span>Ingrandisci</span></div>
+          <div class="gallery-overlay"><span data-lang="it">Ingrandisci</span><span data-lang="en">Enlarge</span></div>
         </div>
         <div class="gallery-meta">
           <div class="gallery-title">Dettaglio costruttivo</div>
@@ -116,7 +131,7 @@
       <div class="gallery-item" data-full="media/courses/equilibrio-della-forma.jpg" data-caption="Equilibrio della forma" data-sub="Sviluppo spaziale della scultura">
         <div class="gallery-thumb-wrap">
           <img src="media/courses/equilibrio-della-forma.jpg" alt="Equilibrio della forma" loading="lazy">
-          <div class="gallery-overlay"><span>Ingrandisci</span></div>
+          <div class="gallery-overlay"><span data-lang="it">Ingrandisci</span><span data-lang="en">Enlarge</span></div>
         </div>
         <div class="gallery-meta">
           <div class="gallery-title">Equilibrio formale</div>
@@ -127,7 +142,7 @@
       <div class="gallery-item" data-full="media/courses/visione-d-insieme-del-manufatto.jpg" data-caption="Visione d'insieme del manufatto" data-sub="Opera scultorea completata">
         <div class="gallery-thumb-wrap">
           <img src="media/courses/visione-d-insieme-del-manufatto.jpg" alt="Visione d'insieme del manufatto" loading="lazy">
-          <div class="gallery-overlay"><span>Ingrandisci</span></div>
+          <div class="gallery-overlay"><span data-lang="it">Ingrandisci</span><span data-lang="en">Enlarge</span></div>
         </div>
         <div class="gallery-meta">
           <div class="gallery-title">Manufatto scultoreo</div>

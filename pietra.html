@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-site-lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pietra | Silvana Pincolini Scultrice</title>
   <meta name="description" content="Sculture in pietra e ricerca sui materiali lapidei di Silvana Pincolini. Dialogo tra pietra, ceramica, ferro e fibre vegetali.">
+  <script>(function(){try{var l=localStorage.getItem("site-lang");document.documentElement.dataset.siteLang=(l==="en"?"en":"it");}catch(e){document.documentElement.dataset.siteLang="it";}})();</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -22,23 +23,31 @@
             <li><a href="past-works.html">Past Works</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="texts.html">Texts</a></li>
-            <li><a href="courses.html">Corsi</a></li>
+            <li><a href="courses.html"><span data-lang="it">Corsi</span><span data-lang="en">Courses</span></a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
+              <div class="lang-toggle" role="group" aria-label="Lingua / Language">
+          <button type="button" class="lang-btn active" data-set-lang="it" aria-pressed="true">IT</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
   <main>
-    <h1 class="page-title">Pietra &amp; Materia</h1>
-    <h2 class="page-subtitle">La pietra come elemento primordiale nel linguaggio tridimensionale di Silvana Pincolini</h2>
+    <h1 class="page-title"><span data-lang="it">Pietra &amp; Materia</span><span data-lang="en">Stone &amp; Matter</span></h1>
+    <h2 class="page-subtitle"><span data-lang="it">La pietra come elemento primordiale nel linguaggio tridimensionale di Silvana Pincolini</span><span data-lang="en">Stone as a primordial element in Silvana Pincolini's three-dimensional language</span></h2>
 
     <div class="intro-text-card">
-      <p>
+      <p data-lang="it">
         &ldquo;La pietra e la fibra vegetale, il leggero e il pesante, l’organico e l’inorganico, il corruttibile e l’incorruttibile: nella scultura di Silvana Pincolini la pietra non &egrave; solo supporto o volume rigido, ma sostanza viva che dialoga con la plasticit&agrave; della creta e la tensione del ferro.&rdquo;
+      </p>
+      <p data-lang="en">
+        &ldquo;Stone and plant fiber, light and heavy, organic and inorganic, perishable and imperishable: in Silvana Pincolini's sculpture, stone is not merely a rigid support or volume, but a living substance in dialogue with the plasticity of clay and the tension of iron.&rdquo;
       </p>
     </div>
 
@@ -47,7 +56,7 @@
       <div class="gallery-item" data-full="media/recent-works/scultura-autoportante-2.jpg" data-caption="Scultura con base e inserti lapidei" data-sub="Equilibrio di pietra e ceramica">
         <div class="gallery-thumb-wrap">
           <img src="media/recent-works/scultura-autoportante-thumb.jpg" alt="Scultura con inserti in pietra" loading="lazy">
-          <div class="gallery-overlay"><span>Ingrandisci</span></div>
+          <div class="gallery-overlay"><span data-lang="it">Ingrandisci</span><span data-lang="en">Enlarge</span></div>
         </div>
         <div class="gallery-meta">
           <div class="gallery-title">Incontro Materico</div>
@@ -58,7 +67,7 @@
       <div class="gallery-item" data-full="media/recent-works/attraverso.jpg" data-caption="Attraverso" data-sub="Elementi minerali e ceramica">
         <div class="gallery-thumb-wrap">
           <img src="media/recent-works/attraverso-thumb.jpg" alt="Attraverso" loading="lazy">
-          <div class="gallery-overlay"><span>Ingrandisci</span></div>
+          <div class="gallery-overlay"><span data-lang="it">Ingrandisci</span><span data-lang="en">Enlarge</span></div>
         </div>
         <div class="gallery-meta">
           <div class="gallery-title">Attraverso</div>
@@ -69,7 +78,7 @@
       <div class="gallery-item" data-full="media/recent-works/particolari.jpg" data-caption="Studio di Texture Lapidea" data-sub="Superfici materiche">
         <div class="gallery-thumb-wrap">
           <img src="media/recent-works/particolari-thumb.jpg" alt="Particolari di materia" loading="lazy">
-          <div class="gallery-overlay"><span>Ingrandisci</span></div>
+          <div class="gallery-overlay"><span data-lang="it">Ingrandisci</span><span data-lang="en">Enlarge</span></div>
         </div>
         <div class="gallery-meta">
           <div class="gallery-title">Texture e Superficie</div>
@@ -80,7 +89,7 @@
     </div>
 
     <p style="text-align: center; margin-top: 2rem;">
-      <a href="past-works.html" class="btn-submit" style="text-decoration:none;">Esplora Tutte le Opere Storiche</a>
+      <a href="past-works.html" class="btn-submit" style="text-decoration:none;"><span data-lang="it">Esplora Tutte le Opere Storiche</span><span data-lang="en">Explore All Past Works</span></a>
     </p>
 
   </main>

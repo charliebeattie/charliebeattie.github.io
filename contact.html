@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-site-lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact | Silvana Pincolini Scultrice</title>
   <meta name="description" content="Contatta Silvana Pincolini per informazioni su sculture, opere su commissione, mostre e corsi di modellaggio a Milano e in Maremma (Toscana).">
+  <script>(function(){try{var l=localStorage.getItem("site-lang");document.documentElement.dataset.siteLang=(l==="en"?"en":"it");}catch(e){document.documentElement.dataset.siteLang="it";}})();</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -22,19 +23,24 @@
             <li><a href="past-works.html">Past Works</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="texts.html">Texts</a></li>
-            <li><a href="courses.html">Corsi</a></li>
+            <li><a href="courses.html"><span data-lang="it">Corsi</span><span data-lang="en">Courses</span></a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html" class="active">Contact</a></li>
           </ul>
         </nav>
+              <div class="lang-toggle" role="group" aria-label="Lingua / Language">
+          <button type="button" class="lang-btn active" data-set-lang="it" aria-pressed="true">IT</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
   <main>
-    <h1 class="page-title">Contact Us</h1>
-    <h2 class="page-subtitle">Per informazioni sulle opere, mostre, sculture su commissione o per partecipare ai corsi di modellaggio</h2>
+    <h1 class="page-title"><span data-lang="it">Contatti</span><span data-lang="en">Contact Us</span></h1>
+    <h2 class="page-subtitle"><span data-lang="it">Per informazioni sulle opere, mostre, sculture su commissione o per partecipare ai corsi di modellaggio</span><span data-lang="en">For information about artworks, exhibitions, commissioned sculptures, or modeling courses</span></h2>
 
     <div class="contact-layout">
 
@@ -42,12 +48,12 @@
 
       <!-- Contact Info Card -->
       <div class="contact-info-card">
-        <h3>Recapiti &amp; Atelier</h3>
+        <h3><span data-lang="it">Recapiti &amp; Atelier</span><span data-lang="en">Contact &amp; Studio</span></h3>
 
         <div class="contact-item">
           <div class="contact-icon">&#9742;</div>
           <div class="contact-item-text">
-            <h4>Telefono</h4>
+            <h4><span data-lang="it">Telefono</span><span data-lang="en">Phone</span></h4>
             <p><a href="tel:+393475339791">+39 347 5339791</a></p>
           </div>
         </div>
@@ -63,8 +69,8 @@
         <div class="contact-item">
           <div class="contact-icon">&#9873;</div>
           <div class="contact-item-text">
-            <h4>Atelier &amp; Laboratori</h4>
-            <p>Milano e Maremma (Toscana)</p>
+            <h4><span data-lang="it">Atelier &amp; Laboratori</span><span data-lang="en">Studios &amp; Workshops</span></h4>
+            <p><span data-lang="it">Milano e Maremma (Toscana)</span><span data-lang="en">Milan and Maremma (Tuscany)</span></p>
           </div>
         </div>
 

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-site-lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home | Silvana Pincolini Scultrice</title>
   <meta name="description" content="Sito ufficiale di Silvana Pincolini, scultrice milanese specializzata in scultura organica, linguaggio tridimensionale e corsi di modellaggio tra Milano e la Toscana.">
+  <script>(function(){try{var l=localStorage.getItem("site-lang");document.documentElement.dataset.siteLang=(l==="en"?"en":"it");}catch(e){document.documentElement.dataset.siteLang="it";}})();</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -22,11 +23,16 @@
             <li><a href="past-works.html">Past Works</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="texts.html">Texts</a></li>
-            <li><a href="courses.html">Corsi</a></li>
+            <li><a href="courses.html"><span data-lang="it">Corsi</span><span data-lang="en">Courses</span></a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
+              <div class="lang-toggle" role="group" aria-label="Lingua / Language">
+          <button type="button" class="lang-btn active" data-set-lang="it" aria-pressed="true">IT</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
       </div>
     </div>
   </header>
@@ -45,7 +51,7 @@
               <h3>Molecole di fato</h3>
               <p>Personale Spazio Tadini 2016</p>
             </div>
-            <span class="slide-zoom-hint">Clicca per ingrandire</span>
+            <span class="slide-zoom-hint"><span data-lang="it">Clicca per ingrandire</span><span data-lang="en">Click to enlarge</span></span>
           </div>
         </div>
 
@@ -87,15 +93,18 @@
 
     <!-- Intro Statement -->
     <section class="intro-text-card">
-      <p>
+      <p data-lang="it">
         &ldquo;Silvana Pincolini ha trovato la volontà e la capacità di armonizzare in un’opera d’arte gli opposti primordiali: il vivo e il morto, il ferro e la ceramica, la pietra e la fibra vegetale, il leggero e il pesante, l’organico e l’inorganico, il magico e il razionale.&rdquo;
+      </p>
+      <p data-lang="en">
+        &ldquo;Silvana Pincolini has found the will and the ability to harmonize primordial opposites in a work of art: the living and the dead, iron and ceramic, stone and plant fiber, light and heavy, organic and inorganic, the magical and the rational.&rdquo;
       </p>
       <span class="intro-quote-author">Sandro Fusina</span>
     </section>
 
     <!-- Selected Artworks Grid -->
     <h2 class="section-title">
-      <span>Opere Scelte</span>
+      <span><span data-lang="it">Opere Scelte</span><span data-lang="en">Selected Works</span></span>
       <span class="section-tag">Spazio Tadini &amp; Montieri</span>
     </h2>
 
@@ -104,7 +113,7 @@
       <div class="gallery-item" data-full="media/recent-works/molecole-di-fato.jpg" data-caption="Molecole di fato" data-sub="Spazio Tadini, Milano 2016">
         <div class="gallery-thumb-wrap">
           <img src="media/recent-works/molecole-di-fato-personale-spazio-tadini-2016-thumb.jpg" alt="Molecole di fato" loading="lazy">
-          <div class="gallery-overlay"><span>Ingrandisci</span></div>
+          <div class="gallery-overlay"><span data-lang="it">Ingrandisci</span><span data-lang="en">Enlarge</span></div>
         </div>
         <div class="gallery-meta">
           <div class="gallery-title">Molecole di fato</div>
@@ -115,7 +124,7 @@
       <div class="gallery-item" data-full="media/recent-works/attraverso.jpg" data-caption="Attraverso" data-sub="Scultura in ceramica e materiali naturali">
         <div class="gallery-thumb-wrap">
           <img src="media/recent-works/attraverso-thumb.jpg" alt="Attraverso" loading="lazy">
-          <div class="gallery-overlay"><span>Ingrandisci</span></div>
+          <div class="gallery-overlay"><span data-lang="it">Ingrandisci</span><span data-lang="en">Enlarge</span></div>
         </div>
         <div class="gallery-meta">
           <div class="gallery-title">Attraverso</div>
@@ -126,7 +135,7 @@
       <div class="gallery-item" data-full="media/recent-works/dettaglio-grappolo.jpg" data-caption="Dettaglio Grappolo" data-sub="Scultura organica">
         <div class="gallery-thumb-wrap">
           <img src="media/recent-works/dettaglio-grappolo-thumb.jpg" alt="Dettaglio Grappolo" loading="lazy">
-          <div class="gallery-overlay"><span>Ingrandisci</span></div>
+          <div class="gallery-overlay"><span data-lang="it">Ingrandisci</span><span data-lang="en">Enlarge</span></div>
         </div>
         <div class="gallery-meta">
           <div class="gallery-title">Dettaglio Grappolo</div>
@@ -137,7 +146,7 @@
       <div class="gallery-item" data-full="media/recent-works/scultura-autoportante-2.jpg" data-caption="Scultura Autoportante" data-sub="Dettaglio di struttura tridimensionale">
         <div class="gallery-thumb-wrap">
           <img src="media/recent-works/scultura-autoportante-thumb.jpg" alt="Scultura Autoportante" loading="lazy">
-          <div class="gallery-overlay"><span>Ingrandisci</span></div>
+          <div class="gallery-overlay"><span data-lang="it">Ingrandisci</span><span data-lang="en">Enlarge</span></div>
         </div>
         <div class="gallery-meta">
           <div class="gallery-title">Scultura Autoportante</div>
@@ -148,7 +157,7 @@
       <div class="gallery-item" data-full="media/recent-works/diradri-e-amodriadi.jpg" data-caption="Diradri e Amodriadi" data-sub="Scultura e installazione">
         <div class="gallery-thumb-wrap">
           <img src="media/recent-works/diradri-e-amodriadi-thumb.jpg" alt="Diradri e Amodriadi" loading="lazy">
-          <div class="gallery-overlay"><span>Ingrandisci</span></div>
+          <div class="gallery-overlay"><span data-lang="it">Ingrandisci</span><span data-lang="en">Enlarge</span></div>
         </div>
         <div class="gallery-meta">
           <div class="gallery-title">Diradri e Amodriadi</div>
@@ -159,7 +168,7 @@
       <div class="gallery-item" data-full="media/recent-works/particolari.jpg" data-caption="Particolari" data-sub="Linguaggio tridimensionale">
         <div class="gallery-thumb-wrap">
           <img src="media/recent-works/particolari-thumb.jpg" alt="Particolari" loading="lazy">
-          <div class="gallery-overlay"><span>Ingrandisci</span></div>
+          <div class="gallery-overlay"><span data-lang="it">Ingrandisci</span><span data-lang="en">Enlarge</span></div>
         </div>
         <div class="gallery-meta">
           <div class="gallery-title">Particolari</div>

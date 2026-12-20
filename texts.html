@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-site-lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Texts | Silvana Pincolini Scultrice</title>
   <meta name="description" content="Testi critici e pubblicazioni sull'opera scultorea di Silvana Pincolini. Testo critico 'Il Magico e il Razionale' di Sandro Fusina per la mostra a Rocca Sanvitale.">
+  <script>(function(){try{var l=localStorage.getItem("site-lang");document.documentElement.dataset.siteLang=(l==="en"?"en":"it");}catch(e){document.documentElement.dataset.siteLang="it";}})();</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -22,19 +23,24 @@
             <li><a href="past-works.html">Past Works</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="texts.html" class="active">Texts</a></li>
-            <li><a href="courses.html">Corsi</a></li>
+            <li><a href="courses.html"><span data-lang="it">Corsi</span><span data-lang="en">Courses</span></a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
+              <div class="lang-toggle" role="group" aria-label="Lingua / Language">
+          <button type="button" class="lang-btn active" data-set-lang="it" aria-pressed="true">IT</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
   <main>
-    <h1 class="page-title">Testi Critici</h1>
-    <h2 class="page-subtitle">Saggi critici, cataloghi e riflessioni sull'opera plastica di Silvana Pincolini</h2>
+    <h1 class="page-title"><span data-lang="it">Testi Critici</span><span data-lang="en">Critical Texts</span></h1>
+    <h2 class="page-subtitle"><span data-lang="it">Saggi critici, cataloghi e riflessioni sull'opera plastica di Silvana Pincolini</span><span data-lang="en">Critical essays, catalogs, and reflections on Silvana Pincolini's sculptural work</span></h2>
 
     <!-- Fusina Essay Card -->
     <article class="essay-container">
@@ -44,6 +50,7 @@
           Personale di Silvana Pincolini<br>
           Rocca Sanvitale, Piazza Matteotti 1, Fontanellato (PR) &bull; 16&ndash;25 aprile 2011
         </p>
+        <p data-lang="en" style="margin-top: 0.8rem; font-size: 0.85rem; font-style: italic; color: var(--text-muted);">Original critical essay in Italian by Sandro Fusina.</p>
       </header>
 
       <div class="essay-body">
@@ -70,8 +77,8 @@
 
     <!-- Brochures and Invitations Section -->
     <h3 class="section-title">
-      <span>Cataloghi &amp; Documentazione</span>
-      <span class="section-tag">Inviti e Pubblicazioni</span>
+      <span><span data-lang="it">Cataloghi &amp; Documentazione</span><span data-lang="en">Catalogs &amp; Documentation</span></span>
+      <span class="section-tag"><span data-lang="it">Inviti e Pubblicazioni</span><span data-lang="en">Invitations &amp; Publications</span></span>
     </h3>
 
     <div class="brochures-grid" data-gallery="texts-brochures">

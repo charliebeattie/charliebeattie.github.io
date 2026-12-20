@@ -1,5 +1,6 @@
 // Silvana Pincolini Website JavaScript
 document.addEventListener('DOMContentLoaded', () => {
+  initLangToggle();
   initMobileMenu();
   initHeaderScroll();
   initSlideshow();
@@ -7,6 +8,53 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   highlightActiveNav();
 });
+
+// Multilingual Toggle (default: italiano)
+function getSiteLang() {
+  const attr = document.documentElement.getAttribute('data-site-lang');
+  if (attr === 'en' || attr === 'it') return attr;
+  try {
+    return localStorage.getItem('site-lang') === 'en' ? 'en' : 'it';
+  } catch {
+    return 'it';
+  }
+}
+
+function applySiteLang(lang) {
+  const next = lang === 'en' ? 'en' : 'it';
+  document.documentElement.setAttribute('data-site-lang', next);
+  document.documentElement.setAttribute('lang', next);
+  try {
+    localStorage.setItem('site-lang', next);
+  } catch {
+    // ignore storage errors
+  }
+
+  document.querySelectorAll('.lang-btn[data-set-lang]').forEach((btn) => {
+    const active = btn.getAttribute('data-set-lang') === next;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+
+  const titleEl = document.querySelector('title[data-title-en]');
+  if (titleEl) {
+    if (!titleEl.dataset.titleIt) {
+      titleEl.dataset.titleIt = titleEl.textContent;
+    }
+    titleEl.textContent = next === 'en' ? titleEl.dataset.titleEn : titleEl.dataset.titleIt;
+  }
+
+  document.dispatchEvent(new CustomEvent('sitelangchange', { detail: { lang: next } }));
+}
+
+function initLangToggle() {
+  document.querySelectorAll('.lang-btn[data-set-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applySiteLang(btn.getAttribute('data-set-lang'));
+    });
+  });
+  applySiteLang(getSiteLang());
+}
 
 // Mobile Navigation Toggle
 function initMobileMenu() {
@@ -208,15 +256,29 @@ function initLightbox() {
     if (!currentGallery.length) return;
     resetZoom();
     const item = currentGallery[currentIndex];
+    const lang = getSiteLang();
+    const caption = (lang === 'en' && item.captionEn) ? item.captionEn : item.caption;
+    const sub = (lang === 'en' && item.subEn) ? item.subEn : item.sub;
     imgEl.src = item.full;
-    imgEl.alt = item.caption || 'Silvana Pincolini Sculpture';
-    captionEl.innerHTML = item.caption ? `<h3>${item.caption}</h3>${item.sub ? `<p>${item.sub}</p>` : ''}` : '';
+    imgEl.alt = caption || 'Silvana Pincolini Sculpture';
+    captionEl.innerHTML = caption ? `<h3>${caption}</h3>${sub ? `<p>${sub}</p>` : ''}` : '';
     counterEl.textContent = `${currentIndex + 1} / ${currentGallery.length}`;
     lightbox.classList.toggle('single-item', currentGallery.length <= 1);
     if (imgEl.complete) {
       updateZoomCapability();
     }
   }
+
+  document.addEventListener('sitelangchange', () => {
+    if (lightbox.classList.contains('active')) {
+      const item = currentGallery[currentIndex];
+      if (!item) return;
+      const lang = getSiteLang();
+      const caption = (lang === 'en' && item.captionEn) ? item.captionEn : item.caption;
+      const sub = (lang === 'en' && item.subEn) ? item.subEn : item.sub;
+      captionEl.innerHTML = caption ? `<h3>${caption}</h3>${sub ? `<p>${sub}</p>` : ''}` : '';
+    }
+  });
 
   function openLightbox(gallery, index) {
     currentGallery = gallery;
@@ -294,7 +356,9 @@ function initLightbox() {
         galleryData.push({
           full,
           caption: el.getAttribute('data-caption') || el.querySelector('.gallery-title')?.textContent || el.querySelector('img')?.alt || '',
-          sub: el.getAttribute('data-sub') || el.querySelector('.gallery-sub')?.textContent || ''
+          captionEn: el.getAttribute('data-caption-en') || '',
+          sub: el.getAttribute('data-sub') || el.querySelector('.gallery-sub')?.textContent || '',
+          subEn: el.getAttribute('data-sub-en') || ''
         });
       }
       el.addEventListener('click', (e) => {

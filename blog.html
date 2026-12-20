@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-site-lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog | Silvana Pincolini Scultrice</title>
   <meta name="description" content="Blog ufficiale di Silvana Pincolini. Aggiornamenti sulle mostre, corsi di modellaggio e progetti speciali come l'arte a muro a Firenze.">
+  <script>(function(){try{var l=localStorage.getItem("site-lang");document.documentElement.dataset.siteLang=(l==="en"?"en":"it");}catch(e){document.documentElement.dataset.siteLang="it";}})();</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -22,19 +23,24 @@
             <li><a href="past-works.html">Past Works</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="texts.html">Texts</a></li>
-            <li><a href="courses.html">Corsi</a></li>
+            <li><a href="courses.html"><span data-lang="it">Corsi</span><span data-lang="en">Courses</span></a></li>
             <li><a href="blog.html" class="active">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
+              <div class="lang-toggle" role="group" aria-label="Lingua / Language">
+          <button type="button" class="lang-btn active" data-set-lang="it" aria-pressed="true">IT</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
   <main>
-    <h1 class="page-title">Blog &amp; Novit&agrave;</h1>
-    <h2 class="page-subtitle">Progetti, mostre, installazioni in situ e momenti dal laboratorio</h2>
+    <h1 class="page-title"><span data-lang="it">Blog &amp; Novit&agrave;</span><span data-lang="en">Blog &amp; News</span></h1>
+    <h2 class="page-subtitle"><span data-lang="it">Progetti, mostre, installazioni in situ e momenti dal laboratorio</span><span data-lang="en">Projects, exhibitions, site-specific installations, and moments from the studio</span></h2>
 
     <div class="blog-list" data-gallery="blog-posts">
       
@@ -45,13 +51,16 @@
         </div>
         <div class="blog-post-content">
           <div>
-            <div class="blog-meta-date">7 Dicembre 2017</div>
-            <h3 class="blog-post-title">Buone Feste!</h3>
-            <p class="blog-post-excerpt">
+            <div class="blog-meta-date"><span data-lang="it">7 Dicembre 2017</span><span data-lang="en">December 7, 2017</span></div>
+            <h3 class="blog-post-title"><span data-lang="it">Buone Feste!</span><span data-lang="en">Season's Greetings!</span></h3>
+            <p class="blog-post-excerpt" data-lang="it">
               Un caloroso augurio per le prossime festivit&agrave; natalizie e per un nuovo anno all'insegna dell'armonia, della creativit&agrave; e della ricerca artistica attraverso le forme vive della natura e della scultura.
             </p>
+            <p class="blog-post-excerpt" data-lang="en">
+              Warm wishes for the holiday season and for a new year filled with harmony, creativity, and artistic exploration through the living forms of nature and sculpture.
+            </p>
           </div>
-          <span class="blog-read-more" data-full="media/blog/buone-feste-2017.jpg" data-caption="Buone Feste! 2017" data-sub="Silvana Pincolini">Visualizza Opera &rarr;</span>
+          <span class="blog-read-more" data-full="media/blog/buone-feste-2017.jpg" data-caption="Buone Feste! 2017" data-sub="Silvana Pincolini"><span data-lang="it">Visualizza Opera &rarr;</span><span data-lang="en">View Artwork &rarr;</span></span>
         </div>
       </article>
 
@@ -62,13 +71,16 @@
         </div>
         <div class="blog-post-content">
           <div>
-            <div class="blog-meta-date">19 Maggio 2017</div>
-            <h3 class="blog-post-title">Arte a muro in un appartamento nel centro di Firenze</h3>
-            <p class="blog-post-excerpt">
+            <div class="blog-meta-date"><span data-lang="it">19 Maggio 2017</span><span data-lang="en">May 19, 2017</span></div>
+            <h3 class="blog-post-title"><span data-lang="it">Arte a muro in un appartamento nel centro di Firenze</span><span data-lang="en">Wall Art in an Apartment in Central Florence</span></h3>
+            <p class="blog-post-excerpt" data-lang="it">
               Ecco la foto di un lavoro interessante che ho appena finito in un appartamento storico nel centro di Firenze. Due pareti ad angolo modellate per integrarsi con l'architettura d'epoca e creare un dialogo fluido di volumi plastici e luce naturale.
             </p>
+            <p class="blog-post-excerpt" data-lang="en">
+              Here is a photo of an interesting piece I just completed in a historic apartment in central Florence. Two adjoining walls sculpted to blend with the period architecture, creating a fluid dialogue of sculptural volumes and natural light.
+            </p>
           </div>
-          <span class="blog-read-more" data-full="media/past-works/arte-a-muro-a-firenze.jpg" data-caption="Arte a muro a Firenze" data-sub="Due pareti ad angolo modellate">Visualizza Opera &rarr;</span>
+          <span class="blog-read-more" data-full="media/past-works/arte-a-muro-a-firenze.jpg" data-caption="Arte a muro a Firenze" data-sub="Due pareti ad angolo modellate"><span data-lang="it">Visualizza Opera &rarr;</span><span data-lang="en">View Artwork &rarr;</span></span>
         </div>
       </article>
 
@@ -79,13 +91,16 @@
         </div>
         <div class="blog-post-content">
           <div>
-            <div class="blog-meta-date">25 Novembre 2016</div>
-            <h3 class="blog-post-title">Corso Modellaggio</h3>
-            <p class="blog-post-excerpt">
+            <div class="blog-meta-date"><span data-lang="it">25 Novembre 2016</span><span data-lang="en">November 25, 2016</span></div>
+            <h3 class="blog-post-title"><span data-lang="it">Corso Modellaggio</span><span data-lang="en">Modeling Course</span></h3>
+            <p class="blog-post-excerpt" data-lang="it">
               Splendidi lavori dal corso di modellaggio! Un ringraziamento a tutti i partecipanti per la passione, la sensibilit&agrave; tattile e l'impegno dimostrato nella manipolazione della creta e nella scoperta dei volumi tridimensionali.
             </p>
+            <p class="blog-post-excerpt" data-lang="en">
+              Wonderful pieces from the modeling course! Thank you to all participants for their passion, tactile sensitivity, and dedication in shaping clay and discovering three-dimensional forms.
+            </p>
           </div>
-          <span class="blog-read-more" data-full="media/courses/corso-di-modellaggio.jpg" data-caption="Corso di Modellaggio" data-sub="Opere e manufatti realizzati">Visualizza Locandina &rarr;</span>
+          <span class="blog-read-more" data-full="media/courses/corso-di-modellaggio.jpg" data-caption="Corso di Modellaggio" data-sub="Opere e manufatti realizzati"><span data-lang="it">Visualizza Locandina &rarr;</span><span data-lang="en">View Poster &rarr;</span></span>
         </div>
       </article>
 
@@ -93,11 +108,11 @@
 
     <!-- Archive Overview -->
     <div class="intro-text-card" style="text-align: left; padding: 2rem 2.5rem; margin-top: 2rem;">
-      <h3 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 0.8rem; color: var(--accent);">Archivio Pubblicazioni</h3>
+      <h3 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 0.8rem; color: var(--accent);"><span data-lang="it">Archivio Pubblicazioni</span><span data-lang="en">Post Archive</span></h3>
       <ul style="list-style: none; display: flex; gap: 2rem; flex-wrap: wrap;">
-        <li style="color: var(--text-secondary);">&bull; <strong>Dicembre 2017</strong> (1 articolo)</li>
-        <li style="color: var(--text-secondary);">&bull; <strong>Maggio 2017</strong> (1 articolo)</li>
-        <li style="color: var(--text-secondary);">&bull; <strong>Novembre 2016</strong> (1 articolo)</li>
+        <li style="color: var(--text-secondary);">&bull; <span data-lang="it"><strong>Dicembre 2017</strong> (1 articolo)</span><span data-lang="en"><strong>December 2017</strong> (1 post)</span></li>
+        <li style="color: var(--text-secondary);">&bull; <span data-lang="it"><strong>Maggio 2017</strong> (1 articolo)</span><span data-lang="en"><strong>May 2017</strong> (1 post)</span></li>
+        <li style="color: var(--text-secondary);">&bull; <span data-lang="it"><strong>Novembre 2016</strong> (1 articolo)</span><span data-lang="en"><strong>November 2016</strong> (1 post)</span></li>
       </ul>
     </div>
 

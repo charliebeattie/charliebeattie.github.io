@@ -390,8 +390,7 @@ function highlightActiveNav() {
       linkPath === currentPath ||
       (currentPath === '' && linkPath === 'index.html') ||
       (currentPath === 'courses.html' && linkPath === 'courses.html') ||
-      (currentPath === 'modellaggio.html' && linkPath === 'courses.html') ||
-      (currentPath === 'blog-1.html' && linkPath === 'blog.html')
+      (currentPath === 'modellaggio.html' && linkPath === 'courses.html')
     ) {
       link.classList.add('active');
     } else {
